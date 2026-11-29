@@ -1,0 +1,1 @@
+{"cmd": [".venv/bin/python", "tools/map_precompute.py", "--map", "map/prior_map.pcd", "--calib", "scenarios/dev/A/000000/calib.json", "--out", "map/prior_map.profile.json"], "returncode": 0, "wall_s": 10.1, "peak_rss_single_mb": 1188.8, "peak_rss_tree_mb": 1188.8, "peak_processes": 1, "samples": 20}

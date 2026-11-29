@@ -1,0 +1,441 @@
+{
+  "_comment": [
+    "HARSH variant of stress_manifest.json (docs/EXPERIMENTS.md H22): same ten tests,",
+    "each core level pushed one or two notches up the full ladder, two seeds on the",
+    "stochastic tests. Used to confirm the lambda decision under severe damage.",
+    "Edit this file, not the tool."
+  ],
+  "tests": [
+    {
+      "id": 1,
+      "name": "random-dropout",
+      "mode": "random-dropout",
+      "imitates": "dust, dark surfaces, specular returns",
+      "core": {
+        "levels": [
+          "0.50"
+        ],
+        "seeds": [
+          0,
+          1
+        ]
+      },
+      "full": {
+        "levels": [
+          "0.10",
+          "0.30",
+          "0.50"
+        ],
+        "seeds": [
+          0,
+          1,
+          2
+        ]
+      }
+    },
+    {
+      "id": 2,
+      "name": "sector-occlusion",
+      "mode": "sector-occlusion",
+      "imitates": "forklift / pallet / wall beside the robot",
+      "core": {
+        "levels": [
+          "135"
+        ],
+        "seeds": [
+          0,
+          1
+        ]
+      },
+      "full": {
+        "levels": [
+          "45",
+          "90",
+          "135",
+          "180"
+        ],
+        "seeds": [
+          0,
+          1,
+          2
+        ]
+      }
+    },
+    {
+      "id": 3,
+      "name": "ceiling-loss",
+      "mode": "ring-drop-top",
+      "imitates": "tarps, mezzanine, different building height",
+      "core": {
+        "levels": [
+          "16"
+        ],
+        "seeds": []
+      },
+      "full": {
+        "levels": [
+          "4",
+          "8",
+          "10",
+          "12",
+          "16"
+        ],
+        "seeds": []
+      }
+    },
+    {
+      "id": 4,
+      "name": "floor-loss",
+      "mode": "ring-drop-bottom",
+      "imitates": "stacked pallets around the robot, floor clutter",
+      "core": {
+        "levels": [
+          "8"
+        ],
+        "seeds": []
+      },
+      "full": {
+        "levels": [
+          "2",
+          "4",
+          "6",
+          "8"
+        ],
+        "seeds": []
+      }
+    },
+    {
+      "id": 5,
+      "name": "far-clip",
+      "mode": "range-clip",
+      "imitates": "fog, low reflectivity, cheaper sensor",
+      "core": {
+        "levels": [
+          "12"
+        ],
+        "seeds": []
+      },
+      "full": {
+        "levels": [
+          "10",
+          "15",
+          "20",
+          "30",
+          "40"
+        ],
+        "seeds": []
+      }
+    },
+    {
+      "id": 6,
+      "name": "near-clip",
+      "mode": "range-clip-near",
+      "imitates": "boxed in by close objects that are not in the map",
+      "core": {
+        "levels": [
+          "8"
+        ],
+        "seeds": []
+      },
+      "full": {
+        "levels": [
+          "2",
+          "4",
+          "6",
+          "8"
+        ],
+        "seeds": []
+      }
+    },
+    {
+      "id": 7,
+      "name": "ring-decimate",
+      "mode": "ring-decimate",
+      "imitates": "a 16-beam (k=2) or 8-beam (k=4) lidar",
+      "core": {
+        "levels": [
+          "4"
+        ],
+        "seeds": []
+      },
+      "full": {
+        "levels": [
+          "2",
+          "4"
+        ],
+        "seeds": []
+      }
+    },
+    {
+      "id": 8,
+      "name": "az-decimate",
+      "mode": "az-decimate",
+      "imitates": "lower angular resolution / faster spin",
+      "core": {
+        "levels": [
+          "4"
+        ],
+        "seeds": []
+      },
+      "full": {
+        "levels": [
+          "2",
+          "4",
+          "8"
+        ],
+        "seeds": []
+      }
+    },
+    {
+      "id": 9,
+      "name": "compound",
+      "mode": "compound",
+      "imitates": "the realistic bad day: dropout plus occlusion",
+      "core": {
+        "levels": [
+          "0.30:135"
+        ],
+        "seeds": [
+          0,
+          1
+        ]
+      },
+      "full": {
+        "levels": [
+          "0.20:90",
+          "0.30:135"
+        ],
+        "seeds": [
+          0,
+          1,
+          2
+        ]
+      }
+    },
+    {
+      "id": 10,
+      "name": "range-noise",
+      "mode": "range-noise",
+      "imitates": "a worse sensor  (ADDITIVE: moves points along the ray; GT still exact)",
+      "core": {
+        "levels": [
+          "0.030"
+        ],
+        "seeds": [
+          0
+        ]
+      },
+      "full": {
+        "levels": [
+          "0.005",
+          "0.010",
+          "0.020",
+          "0.050"
+        ],
+        "seeds": [
+          0
+        ]
+      }
+    }
+  ],
+  "production": {
+    "pipeline": "tools/gloc_pipeline.py",
+    "flags": [
+      "--k",
+      "5",
+      "--nms-radius-m",
+      "2.5",
+      "--lambda",
+      "0.3",
+      "--crop-radius-m",
+      "25",
+      "--match-dist-m",
+      "0.1",
+      "--normal-max-nn",
+      "10",
+      "--robust-kernel",
+      "gm",
+      "--kernel-scale",
+      "0.02",
+      "--bias-x-m",
+      "0.002998"
+    ],
+    "_note": "lambda 0.3 = lambda* from the H19 core sweep (smallest zero-loss value); K and crop sweeps run on this base"
+  },
+  "params": {
+    "lambda": {
+      "flag": "--lambda",
+      "production": "0",
+      "values": [
+        "0",
+        "0.3",
+        "1",
+        "3",
+        "3.5",
+        "4",
+        "4.5",
+        "5"
+      ],
+      "sensitive": [
+        2,
+        5,
+        8,
+        9
+      ],
+      "insensitive": [
+        1,
+        10
+      ],
+      "_note": "H22: 0 ref, 0.3 safe, 1, 3; H23 extension: 3.5, 4, 4.5, 5 to find where losses overtake gains above 3"
+    },
+    "k": {
+      "flag": "--k",
+      "production": "5",
+      "values": [
+        "1",
+        "3",
+        "5",
+        "7",
+        "10"
+      ],
+      "sensitive": [
+        2,
+        5,
+        8,
+        9
+      ],
+      "insensitive": [
+        1,
+        3,
+        4
+      ]
+    },
+    "nms-radius-m": {
+      "flag": "--nms-radius-m",
+      "production": "2.5",
+      "values": [
+        "1",
+        "2.5",
+        "5",
+        "10"
+      ],
+      "sensitive": [
+        2,
+        8,
+        9
+      ],
+      "insensitive": []
+    },
+    "band-weights": {
+      "flag": "--band-weights",
+      "production": "new",
+      "values": [
+        "1,2,2,1,1",
+        "1,1,2,2,1",
+        "1,1,1,2,2",
+        "2,2,1,1,1",
+        "1,2,1,2,1"
+      ],
+      "sensitive": [
+        3,
+        4
+      ],
+      "insensitive": [
+        1,
+        10
+      ],
+      "_note": "comma vectors need --pipeline v2 (tools/gloc_pipeline_v2.py)"
+    },
+    "crop-radius-m": {
+      "flag": "--crop-radius-m",
+      "production": "25",
+      "values": [
+        "10",
+        "15",
+        "25",
+        "35",
+        "50"
+      ],
+      "sensitive": [
+        4,
+        5,
+        6
+      ],
+      "insensitive": [
+        1,
+        8
+      ]
+    },
+    "match-dist-m": {
+      "flag": "--match-dist-m",
+      "production": "0.1",
+      "values": [
+        "0.05",
+        "0.08",
+        "0.1",
+        "0.15",
+        "0.2",
+        "0.3"
+      ],
+      "sensitive": [
+        1,
+        6,
+        7,
+        10
+      ],
+      "insensitive": [
+        2,
+        3
+      ]
+    },
+    "normal-max-nn": {
+      "flag": "--normal-max-nn",
+      "production": "10",
+      "values": [
+        "5",
+        "10",
+        "15",
+        "30",
+        "100"
+      ],
+      "sensitive": [
+        1,
+        7,
+        10
+      ],
+      "insensitive": [
+        2,
+        5
+      ]
+    },
+    "kernel-scale": {
+      "flag": "--kernel-scale",
+      "production": "0.02",
+      "values": [
+        "0.005",
+        "0.01",
+        "0.02",
+        "0.05",
+        "0.2"
+      ],
+      "sensitive": [
+        10,
+        1
+      ],
+      "insensitive": []
+    },
+    "bias-x-m": {
+      "flag": "--bias-x-m",
+      "production": "0.002998",
+      "values": [
+        "0",
+        "0.002998"
+      ],
+      "sensitive": [
+        6
+      ],
+      "insensitive": [],
+      "_note": "not really a sweep: check the fitted bias on hits is stable across test 6 levels"
+    }
+  }
+}

@@ -1,0 +1,120 @@
+{
+  "method_name": "gloc_pipeline_gicp_v2",
+  "runtime_sec_total": 62.211841344833374,
+  "n_scenarios": 40,
+  "runtime_sec_per_scenario": 1.5552960336208344,
+  "peak_rss_mb": 1109.8203125,
+  "machine": {
+    "cpu": "x86_64",
+    "platform": "Linux-7.0.0-31-generic-x86_64-with-glibc2.39"
+  },
+  "params": {
+    "k": 3,
+    "nms_radius_m": 2.5,
+    "lambda": 0.3,
+    "crop_radius_m": 25.0,
+    "match_dist_m": 0.1,
+    "match_schedule": [
+      0.3,
+      0.1
+    ],
+    "icp_iters": 30,
+    "icp_solver": "gicp",
+    "gicp_cov": "raw",
+    "gicp_knn": 10,
+    "gicp_cov_radius": 0.0,
+    "gicp_epsilon": 0.001,
+    "map_cov": "global",
+    "icp_voxel_m": 0.0,
+    "robust_kernel": "none",
+    "kernel_scale": 0.05,
+    "band_z_shift": true,
+    "lazy_k": true,
+    "lazy_k_skipped_total": 80,
+    "rig_calib": false,
+    "gravity_align": false,
+    "extent_cap": "min",
+    "map_cache": null,
+    "crop_index": false,
+    "preslice_bands": false,
+    "coarse_cell": "1.0",
+    "coarse_res_m": 1.0,
+    "yaw_coarse_deg": 3.0,
+    "coarse_tile_m": 0.0,
+    "band_reweight": "none",
+    "band_expected_frac": null,
+    "farclip_fallback": false,
+    "n_farclip": 0,
+    "alias_lambda": null,
+    "alias_periods": null,
+    "n_alias": 0,
+    "match_from_residual": null,
+    "distinct_lambda": null,
+    "distinct_thresh": 0.15,
+    "refine": "gicp",
+    "hybrid_tau": 0.8,
+    "per_scan_info": null,
+    "candidates": null,
+    "peak_rss_mb_worker_max": 1109.8,
+    "peak_rss_mb_parent": 1109.8,
+    "peak_rss_mb_total_est": 5549.1,
+    "cov_cache": "out/cov_cache",
+    "cov_cache_f64": false,
+    "cov_cache_hit": true,
+    "map_md5": "4ae0ed5cbc4328a6defff96bb83b029d",
+    "precompute_sec_parent": 0.0,
+    "batch_bands": true,
+    "coarse_to_fine": 60,
+    "coarse_per_heading": 10,
+    "profile": null,
+    "profile_bands": null,
+    "slice_bands": [
+      [
+        -0.06324338912963867,
+        0.9575318098068237
+      ],
+      [
+        0.9575318098068237,
+        3.50946980714798
+      ],
+      [
+        3.50946980714798,
+        6.571795403957366
+      ],
+      [
+        6.571795403957366,
+        9.634121000766754
+      ],
+      [
+        9.634121000766754,
+        12.18605899810791
+      ]
+    ],
+    "floor_z": 0.0,
+    "auto_sensor_height": false,
+    "z_source": "fixed",
+    "height_fits": null,
+    "height_fallbacks": null,
+    "range_from_calib": false,
+    "query_half_extent_m": 39.3666576385498,
+    "bias_x_m": 0.0,
+    "bias_y_m": 0.0,
+    "x_min": -0.017380714416503906,
+    "y_min": -0.3943510055541992,
+    "band_weights": "legacy",
+    "slice_weights": [
+      1.0,
+      1.0,
+      1.0,
+      2.0,
+      2.0
+    ],
+    "fast_fft": true,
+    "floor_index": true,
+    "select": "fft_pct + lambda*icp_fitness",
+    "resolution_m": 0.25,
+    "yaw_step_deg": 3.0,
+    "workers": 4,
+    "cpu_sec_total": 198.4302146434784
+  }
+}

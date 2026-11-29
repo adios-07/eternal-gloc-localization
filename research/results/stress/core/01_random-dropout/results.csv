@@ -1,0 +1,6 @@
+level,seed,method,score,sr_fine,n_fail,mean_e_t_mm,median_e_t_mm,mean_e_r_deg,rank_of_truth,truth_out_of_top5,crop_starved,scenarios_lost,fitted_x_bias,blend_recovered,sec_per_scene
+0.30,0,shipped_bbs,97.7392,0.975,1.0,2765.434,4.58,0.10379,,,,000014,,,3.91
+0.30,0,gloc_v2,99.9448,1.0,0.0,1.419,1.344,0.0037,,,,,,,2.18
+0.30,0,gloc_gicp,99.9511,1.0,0.0,1.217,1.139,0.00421,,,,,,,20.46
+0.30,0,v3_final,99.8831,1.0,0,3.187,3.394,0.0036,,,,,,,3.43
+0.30,0,gicp_v2_final,99.9079,1.0,0,2.451,2.46,0.0042,,,,,,,2.01

@@ -1,0 +1,6 @@
+level,seed,method,score,sr_fine,n_fail,mean_e_t_mm,median_e_t_mm,mean_e_r_deg,rank_of_truth,truth_out_of_top5,crop_starved,scenarios_lost,fitted_x_bias,blend_recovered,sec_per_scene
+2,,crop-radius-m=10,97.98,0.975,1,845.537,1.732,0.0497,,,,000026,,,1.74
+2,,crop-radius-m=15,99.9338,1.0,0,1.643,1.59,0.00582,,,,,,,2.08
+2,,crop-radius-m=25,99.7195,1.0,0,7.829,1.404,0.00433,,,,,,,3.42
+2,,crop-radius-m=35,99.7074,1.0,0,8.194,1.367,0.00385,,,,,,,5.47
+2,,crop-radius-m=50,99.6991,1.0,0,8.467,1.534,0.00305,,,,,,,9.4

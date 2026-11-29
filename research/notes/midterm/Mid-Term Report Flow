@@ -1,0 +1,26 @@
+Taha:- Mid-Term Report
+
+(if space is less, remove explanation of algos
+keep it very concise, wrap in 2 pages.)
+
+mid term report me first thing that we'll add is: 
+1. benchmark of the algos on the device we are using.
+2. charo algos kya kr rhe hain VERY briefly
+3. teeno algos ka comparitive table - include cons, advantage over the other (mention 14th scenario of bl_bbs, attach photos too)
+cons/bottlenck kya kya hain. (do for all first 3 algos)(TABLES- one liners)
+4. BBS FOCUSED ISSUES+MENDING THE ISSUES
+   4.1 main issue with bbs- sirf ek pose deta h, FFT ka score highest jiska usko seedhe as final result de de rha tha, focuses on fft score, ek hi output de rha h one of the major problems.
+   4.2 APPROACHES THAT WE TRIED TO IMPROVE BBS: 
+(A)lambda vs accuracy graph to be attached- basically, ICP + FFT blend (fft is bbs majorly, icp is js polishing & helping us analyse better) 
+-WHAT WE CHANGED on certain base: instead of taking one max score we rather take, a blend of icp & FFT where we take, top K(K=say,5)scores, NMS Radius, say we took 2.5
+-compute or time graph to be attached that'll show while changing K & NMS radius, how is time per scenario changing
+(bbs focuses on fft scores but we rather tried to incorporate fft scores with icp too)
+(B)effect of changing weights to be attached
+5. APPROACHES THAT WE TRIED TO IMPROVE bl_GA (to be handeled by raghav)
+6. APPROACHES THAT WE TRIED TO IMPROVE bl_GICP(to be handeled by oshi)
+7. IMPROVED SCORE ANALYSIS-COMPARATIVE STUDY BETWEEN ALL THREE ALGOS
+8. INCORPORATION OF VISION, IMPROVEMENTS, (VISION+GRAPHS)
+   8.2 image se feature extraction, for that, data is less, cant really train & filter, so we approached online CNNs, RESNET, vggnet, mobilenet, thus sbka cnn nikala, filter kiya & concluded the best results for all scenarios
+9. WEIGHT OPTIMISING: how are we optimising how much weight to be given to the three hypothetical poses.
+
+

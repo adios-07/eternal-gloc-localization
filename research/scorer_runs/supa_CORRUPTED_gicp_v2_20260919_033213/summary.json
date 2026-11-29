@@ -1,0 +1,50 @@
+{
+  "generated_at": "2026-09-19T03:32:13.087600",
+  "track": "A",
+  "overall": {
+    "n_scenarios": 40,
+    "n_missing": 0,
+    "mean_loss": 0.0014775357713789675,
+    "score": 99.8522464228621,
+    "sr_fine": 1.0,
+    "sr_coarse": 1.0,
+    "oracle_sr_fine": 1.0,
+    "oracle_sr_coarse": 1.0
+  },
+  "random_baseline": null,
+  "compute": {
+    "runtime_sec_total": 62.211841344833374,
+    "runtime_sec_per_scenario": 1.5552960336208344,
+    "peak_rss_mb": 1109.8203125,
+    "method_name": "gloc_pipeline_gicp_v2",
+    "machine": {
+      "cpu": "x86_64",
+      "platform": "Linux-7.0.0-31-generic-x86_64-with-glibc2.39"
+    }
+  },
+  "margin_over_random": null,
+  "per_tier": {},
+  "parameters": {
+    "s_fine_trans_m": 0.5,
+    "s_fine_rot_deg": 5.0,
+    "s_coarse_trans_m": 2.0,
+    "s_coarse_rot_deg": 10.0,
+    "loss_trans_weight": 0.7,
+    "loss_rot_weight": 0.3,
+    "loss_trans_cap_m": 2.0,
+    "loss_rot_cap_deg": 20.0,
+    "track_b_loss_weight": 0.75,
+    "track_b_budget_weight": 0.25,
+    "track_b_max_steps": 40,
+    "max_hypotheses": 3
+  },
+  "run": {
+    "submission": "results/supa_CORRUPTED_gicp_v2_20260919_023228/poses.csv",
+    "gt": "scenarios/dev/gt/A.txt",
+    "method": "gicp_v2",
+    "machine": {
+      "cpu": "x86_64",
+      "platform": "Linux-7.0.0-31-generic-x86_64-with-glibc2.39"
+    }
+  }
+}

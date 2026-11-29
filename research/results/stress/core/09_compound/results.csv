@@ -1,0 +1,4 @@
+level,seed,method,score,sr_fine,n_fail,mean_e_t_mm,median_e_t_mm,mean_e_r_deg,rank_of_truth,truth_out_of_top5,crop_starved,scenarios_lost,fitted_x_bias,blend_recovered,sec_per_scene
+0.20:90,0,shipped_bbs,99.466,1.0,0,10.09,4.627,0.12056,,,,,,,4.09
+0.20:90,0,gloc_v2,97.9411,0.975,1,568.578,1.811,0.0062,,,,000034,,,2.23
+0.20:90,0,gloc_gicp,98.1836,0.975,1,561.612,1.545,0.00714,,,,000034,,,22.78

@@ -1,0 +1,6 @@
+level,seed,method,score,sr_fine,n_fail,mean_e_t_mm,median_e_t_mm,mean_e_r_deg,rank_of_truth,truth_out_of_top5,crop_starved,scenarios_lost,fitted_x_bias,blend_recovered,sec_per_scene
+90,0,shipped_bbs,95.9501,0.95,2.0,4044.279,5.79,0.11643,,,,"000014,000018",,,6.67
+90,0,gloc_v2,98.0681,0.975,1.0,1819.191,2.23,0.00721,,,,000018,,,2.96
+90,0,gloc_gicp,98.1754,0.975,1.0,1821.769,1.396,0.00616,,,,000018,,,24.3
+90,0,v3_final,97.8002,0.975,1,1292.387,3.951,0.00739,,,,000018,,,3.47
+90,0,gicp_v2_final,99.8874,1.0,0,2.966,2.926,0.00589,,,,,,,2.32

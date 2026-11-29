@@ -1,0 +1,6 @@
+level,seed,method,score,sr_fine,n_fail,mean_e_t_mm,median_e_t_mm,mean_e_r_deg,rank_of_truth,truth_out_of_top5,crop_starved,scenarios_lost,fitted_x_bias,blend_recovered,sec_per_scene
+12,,k=1,96.2786,0.95,2,1975.678,1.498,0.01753,,,,"000006,000015",,,1.63
+12,,k=3,99.7782,1.0,0,5.601,1.402,0.01718,,,,,,,2.6
+12,,k=5,99.7782,1.0,0,5.601,1.402,0.01718,,,,,,,3.48
+12,,k=7,99.7782,1.0,0,5.601,1.402,0.01718,,,,,,,4.51
+12,,k=10,99.7782,1.0,0,5.601,1.402,0.01718,,,,,,,5.74

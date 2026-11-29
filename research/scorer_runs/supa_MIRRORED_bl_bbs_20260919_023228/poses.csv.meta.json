@@ -1,0 +1,25 @@
+{
+  "method_name": "bl_bbs",
+  "runtime_sec_total": 403.84120512008667,
+  "n_scenarios": 40,
+  "runtime_sec_per_scenario": 10.096030128002166,
+  "peak_rss_mb": 1107.1796875,
+  "machine": {
+    "cpu": "x86_64",
+    "platform": "Linux-7.0.0-31-generic-x86_64-with-glibc2.39"
+  },
+  "params": {
+    "resolution_m": 0.25,
+    "yaw_step_deg": 3.0,
+    "icp_crop_radius_m": 5.0,
+    "slice_weights": [
+      1.0,
+      1.0,
+      1.0,
+      2.0,
+      2.0
+    ],
+    "workers": 4,
+    "cpu_sec_total": 1442.9552676677704
+  }
+}

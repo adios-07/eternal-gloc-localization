@@ -1,0 +1,16 @@
+| test | level | shipped_bbs | gloc_v2 |
+| --- | --- | --- | --- |
+| 1 random-dropout | 0.30 s0 | 39/40 97.74 (+0/−1) | 40/40 99.94 |
+| 2 sector-occlusion | 90 s0 | 38/40 95.95 (+0/−1) | 39/40 98.07 |
+| 3 ceiling-loss | 12 | 39/40 98.96 (+2/−1) | 38/40 96.28 |
+| 4 floor-loss | 4 | 39/40 97.72 (+0/−1) | 40/40 99.95 |
+| 5 far-clip | 20 | 37/40 93.57 (+2/−0) | 35/40 89.70 |
+| 6 near-clip | 4 | 38/40 95.84 (+0/−2) | 40/40 99.93 |
+| 7 ring-decimate | 2 | 39/40 97.73 (+1/−1) | 39/40 97.97 |
+| 8 az-decimate | 2 | 39/40 97.74 (+0/−1) | 40/40 99.94 |
+| 9 compound | 0.20:90 s0 | 40/40 99.47 (+1/−0) | 39/40 97.94 |
+| 10 range-noise | 0.010 s0 | 40/40 99.49 | 40/40 99.95 |
+
+Recovered / newly-lost vs `gloc_v2`, summed over the core suite: `shipped_bbs` +6/−8
+
+Test 10 (range-noise) moves points along the ray; every other test only removes returns. Ground truth is exact for all ten.

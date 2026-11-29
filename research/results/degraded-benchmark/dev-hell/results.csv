@@ -1,0 +1,16 @@
+set,method,score,sr_fine,n_fail,mean_e_t,median_e_t,mean_e_r,submission
+01_dropout60_s0,shipped_bbs,97.73970221868207,0.975,1,2.765393937596614,0.004630046377739465,0.10450282632125041,out/degraded-benchmark/dev-hell/01_dropout60_s0/shipped_bbs/submission.txt
+02_sector180_s0,shipped_bbs,87.94709889219115,0.825,7,5.514556293793374,0.008785600442822533,0.19537471993938424,out/degraded-benchmark/dev-hell/02_sector180_s0/shipped_bbs/submission.txt
+03_ceiling16,shipped_bbs,93.68563501483142,0.9,4,3.273408657118806,0.006017453828939155,0.10964733937206379,out/degraded-benchmark/dev-hell/03_ceiling16/shipped_bbs/submission.txt
+04_floor8,shipped_bbs,97.66594786109431,0.975,1,2.7675513775242853,0.005035518292995685,0.12127542887183025,out/degraded-benchmark/dev-hell/04_floor8/shipped_bbs/submission.txt
+05_far12m,shipped_bbs,56.61231240002979,0.475,21,12.349457267634815,4.4013446042195845,36.33505783573172,out/degraded-benchmark/dev-hell/05_far12m/shipped_bbs/submission.txt
+06_near8m,shipped_bbs,87.65325268448956,0.925,3,5.433540368765546,0.19558171284598863,0.7404539482297335,out/degraded-benchmark/dev-hell/06_near8m/shipped_bbs/submission.txt
+07_ring_decimate4,shipped_bbs,89.97218428930663,0.875,5,5.532734477534122,0.004555701900914642,2.3720670204984353,out/degraded-benchmark/dev-hell/07_ring_decimate4/shipped_bbs/submission.txt
+08_az_decimate4,shipped_bbs,99.5120567009521,1.0,0,0.009620250868531688,0.004128445403674515,0.10082301243285914,out/degraded-benchmark/dev-hell/08_az_decimate4/shipped_bbs/submission.txt
+09_noise30mm_s0,shipped_bbs,99.48542816208999,1.0,0,0.010429329387868507,0.004818622627773481,0.09969687288974294,out/degraded-benchmark/dev-hell/09_noise30mm_s0/shipped_bbs/submission.txt
+10_dropout30_sector135_s0,shipped_bbs,93.53536946389607,0.9,4,4.371626800859124,0.005528025583467565,0.1645132662343519,out/degraded-benchmark/dev-hell/10_dropout30_sector135_s0/shipped_bbs/submission.txt
+11_dropout40_sector180_s1,shipped_bbs,89.95495984776703,0.875,5,6.8573380962954875,0.007508992461023946,4.860003500399502,out/degraded-benchmark/dev-hell/11_dropout40_sector180_s1/shipped_bbs/submission.txt
+12_ring4_noise30mm_s0,shipped_bbs,89.94903196081212,0.875,5,5.533572115181487,0.0058986386627255544,2.371428690929633,out/degraded-benchmark/dev-hell/12_ring4_noise30mm_s0/shipped_bbs/submission.txt
+13_far12_sector135_s0,shipped_bbs,49.153807343345214,0.375,25,15.870611423741005,9.99670397539493,40.64565168615062,out/degraded-benchmark/dev-hell/13_far12_sector135_s0/shipped_bbs/submission.txt
+14_dropout30_sector135_ceiling12_s0,shipped_bbs,91.74582443502807,0.875,5,1.9753190273178116,0.005874486850284846,0.18967829936411199,out/degraded-benchmark/dev-hell/14_dropout30_sector135_ceiling12_s0/shipped_bbs/submission.txt
+15_dropout40_sector180_floor8_s1,shipped_bbs,90.05407832842624,0.875,5,7.4340543195200794,0.009594925040753332,2.716483765266323,out/degraded-benchmark/dev-hell/15_dropout40_sector180_floor8_s1/shipped_bbs/submission.txt

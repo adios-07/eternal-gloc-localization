@@ -1,0 +1,102 @@
+{
+  "method_name": "gloc_pipeline_v3",
+  "runtime_sec_total": 105.98685908317566,
+  "n_scenarios": 40,
+  "runtime_sec_per_scenario": 2.6496714770793917,
+  "peak_rss_mb": 1110.20703125,
+  "machine": {
+    "cpu": "x86_64",
+    "platform": "Linux-7.0.0-31-generic-x86_64-with-glibc2.39"
+  },
+  "params": {
+    "k": 3,
+    "nms_radius_m": 2.5,
+    "lambda": 0.3,
+    "crop_radius_m": 25.0,
+    "match_dist_m": 0.1,
+    "normal_radius": 0.5,
+    "normal_max_nn": 10,
+    "icp_iters": 30,
+    "robust_kernel": "gm",
+    "kernel_scale": 0.02,
+    "icp_solver": "open3d",
+    "icp_voxel_m": 0.0,
+    "band_z_shift": true,
+    "profile": null,
+    "profile_bands": null,
+    "slice_bands": [
+      [
+        -0.06324338912963867,
+        0.9575318098068237
+      ],
+      [
+        0.9575318098068237,
+        3.50946980714798
+      ],
+      [
+        3.50946980714798,
+        6.571795403957366
+      ],
+      [
+        6.571795403957366,
+        9.634121000766754
+      ],
+      [
+        9.634121000766754,
+        12.18605899810791
+      ]
+    ],
+    "floor_z": 0.0,
+    "auto_sensor_height": false,
+    "height_fits": null,
+    "height_fallbacks": null,
+    "range_from_calib": false,
+    "query_half_extent_m": 39.3666576385498,
+    "z_source": "fixed",
+    "lazy_k": true,
+    "lazy_k_skipped_total": 80,
+    "rig_calib": false,
+    "gravity_align": false,
+    "extent_cap": "min",
+    "map_cache": null,
+    "crop_index": false,
+    "preslice_bands": false,
+    "map_normals": "crop",
+    "normals_cache": null,
+    "normals_cache_hit": null,
+    "map_md5": null,
+    "precompute_sec_parent": 0.0,
+    "peak_rss_mb_worker_max": 1110.2,
+    "peak_rss_mb_parent": 1110.2,
+    "peak_rss_mb_total_est": 5551.0,
+    "batch_bands": false,
+    "coarse_to_fine": 0,
+    "coarse_per_heading": 10,
+    "coarse_cell": "1.0",
+    "coarse_res_m": 1.0,
+    "yaw_coarse_deg": 3.0,
+    "band_reweight": "none",
+    "band_expected_frac": null,
+    "per_scan_info": null,
+    "candidates": null,
+    "bias_x_m": 0.0,
+    "bias_y_m": 0.0,
+    "x_min": -0.017380714416503906,
+    "y_min": -0.3943510055541992,
+    "band_weights": "legacy",
+    "slice_weights": [
+      1.0,
+      1.0,
+      1.0,
+      2.0,
+      2.0
+    ],
+    "fast_fft": true,
+    "floor_index": true,
+    "select": "fft_pct + lambda*icp_fitness",
+    "resolution_m": 0.25,
+    "yaw_step_deg": 3.0,
+    "workers": 4,
+    "cpu_sec_total": 377.3697922229767
+  }
+}

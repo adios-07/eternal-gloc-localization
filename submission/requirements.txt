@@ -1,0 +1,8 @@
+# same packages as docker/runtime.Dockerfile; versions are the ones the dev
+# numbers were reproduced with (numpy 2 / scipy 1.18 / open3d 0.20)
+numpy==2.5.3
+scipy==1.18.1
+open3d==0.20.0
+matplotlib
+pillow
+opencv-python-headless

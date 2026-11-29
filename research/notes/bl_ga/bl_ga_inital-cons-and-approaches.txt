@@ -1,0 +1,42 @@
+cons of bl_ga:
+the method draws 300 random initial poses plus 30 per generation and the true pose is under a meter wide in a 161*98 warehouse
+
+bl_ga scores 12,300 poses, 2,323 times fewer than bl_bbs. Its 300 opening samples work out at 49.6 square metres each,
+a 7.0 metre grid-equivalent spacing, coarser than the 5 metre rack row pitch it has to resolve.
+the main problem is the search(is not exhaustive like bl_bbs)
+
+Changing weights is probably useless as whenever the bl_ga search reaches in the true pose area, it always finds it.
+
+To improve the system's performance, the primary constraint that must be addressed is the **sampling bottleneck** rather than the fitness function or genetic crossover operators.
+
+Possible 4 methods in the order of decreasing probability of being useful:
+
+1. Replace Uniform Initial Sampling with Structured Proposals
+
+Instead of scattering 300 random guesses across the 161 x 98 m floor plan, construct a non-uniform proposal distribution:
+
+i. Aisle-Aligned Seeds: Restrict initial pose samples (x, y) strictly to navigable driving aisles rather than scattering them inside solid, un-driveable rack structures. Newly generated guesses should also be in possible poses. This reduces search area to 25-30% of the warehouse.
+
+Because the map is a 3D lidar scan, not a CAD model. A cell that appears empty in the point cloud might actually be inside a rack column — the lidar beam just passed through a gap between uprights, or the surface was too reflective to return a point. So, if the empty cell is less than the robot's size we need to ignore it. 
+
+//NEW!!!:!need to find a better way to find the true axis of the warehouse for usage on different maps
+ii. Discretized Heading: Rather than drawing just random continuous yaw angles theta in [0, 2 pi), sample headings along the primary orthogonal axes as well of the building layout (e.g., 0 deg, 90 deg, 180 deg, 270 deg), matching the structural orientation of warehouse rack rows. This gains on aisle-aligned scenarios and loses on other ones. We can split 50% gen to continuous and 50% to axes.
+
+
+2. Multiple independent runs (zero code change)
+Run 5 independent seeds and take the best hypothesis set. The repo measured a score range of 27.96–32.05 across 5 seeds, so even one extra draw captures scenarios the first missed.
+
+
+3. Increase POPULATION or IMMIGRANT(new random child poses)
+Note: The cost of increasing immigrants can be set to 0 as we reduce mutation of the elites
+
+From bl_ga/run.py:
+
+POPULATION = 300
+GENERATIONS = 40
+ELITE_K = 30
+IMMIGRANTS = 30
+n_children = POPULATION - ELITE_K - IMMIGRANTS  # 240
+
+The practical trade-off: the repo says the chance of landing in the basin is ~2% with 300 initial + 1200 immigrants = 1500 seeds. At IMMIGRANTS=200, you get 8000 seeds — ~5.3× more random shots at the same runtime. But you also get far fewer refined generations, so if no seed lands in the basin we would probably get a false answer.
+

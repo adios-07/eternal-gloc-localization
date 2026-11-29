@@ -1,0 +1,62 @@
+[map_precompute] hashing map/prior_map.pcd ...
+[map_precompute] loading points ...
+[map_precompute] n_points=8803272 x=[-0.02,161.22] y=[-0.39,98.02] z=[-0.06,12.19] (1.8s)
+[map_precompute] floor_z=0.005 (inliers 98.0%, |n_z|=1.0000)  ceiling_z=11.911 (inliers 95.4%, |n_z|=1.0000) (2.1s)
+
+[map_precompute] z-histogram troughs (smoothed; used if < 0.5 x the lower neighbouring peak):
+  z=  1.06 m  trough= 18287.6  neighbour_peak= 69876.4  [USED]
+  z=  2.76 m  trough=  9809.2  neighbour_peak= 58891.4  [USED]
+  z=  4.36 m  trough=  8308.0  neighbour_peak= 36244.4  [USED]
+  z=  5.49 m  trough=  6809.8  neighbour_peak= 17305.0  [USED]
+  z=  8.11 m  trough=  3484.8  neighbour_peak=  9588.6  [USED]
+  z=  9.99 m  trough=  3705.2  neighbour_peak=  9588.6  [USED]
+  z= 10.76 m  trough=  7509.8  neighbour_peak= 17917.2  [USED]
+  z= 11.66 m  trough=  3811.6  neighbour_peak= 93787.8  [USED]
+[map_precompute] adaptive bands: 9 raw cuts -> 9 after min-height merge -> 7 after 7-band cap
+
+[map_precompute] rasterising + autocorrelating stock bands (2.5s)
+[map_precompute] rasterising + autocorrelating adaptive bands (3.4s)
+
+[map_precompute] periods band: stock[2] (high_rack), block_cv=0.659, occupancy=10.3% (highest CV among stock middle bands [1, 2, 3] with occupancy >= 5%)
+[map_precompute] periods_x_m = [19.25, 24.0, 43.25]
+[map_precompute] periods_y_m = [5.0, 10.25, 15.25]
+[map_precompute] distinctiveness grid (8, 4) (block 20.0 m): median 0.16, 10th pct 0.11, fraction < 0.2: 0.66  (0.3s)
+[map_precompute] nms_radius_m=1.500  k_count(raw)=80 -> k_suggested=10
+[map_precompute] nn_spacing_m=0.0562 (median 1-NN distance, 200000 sampled points against the full map)
+
+[map_precompute] wrote map/prior_map.profile.json  (8.6s total)
+
+==============================================================================
+MAP PRECOMPUTE SUMMARY
+==============================================================================
+map: map/prior_map.pcd  md5=4ae0ed5cbc4328a6defff96bb83b029d
+n_points=8803272  x=[-0.02,161.22]  y=[-0.39,98.02]  z=[-0.06,12.19]
+floor_z=0.005 m (inliers 98.0%)   ceiling_z=11.911 m (inliers 95.4%)
+
+Stock bands (fixed z-fractions, weights [1,1,1,2,2]):
+band              z_lo    z_hi    occ%  blockCV  acfRatio       n_pts  weight
+floor            -0.06    0.96   97.3%    0.022      2.63     2123456   0.573
+low_rack          0.96    3.51   19.5%    0.396      1.42     1698717   0.908
+high_rack         3.51    6.57   10.3%    0.659      1.35      687792   1.510
+lower_ceiling     6.57    9.63    3.3%    1.498      1.55      276344   3.436
+roof_deck         9.63   12.19   99.5%    0.019      2.08     4016962   0.573
+
+Adaptive bands (from histogram troughs, 7 bands):
+band              z_lo    z_hi    occ%  blockCV  acfRatio       n_pts  weight
+floor            -0.06    1.06   97.3%    0.022      2.63     2145370   0.450
+band1             1.06    2.76   18.9%    0.381      1.41     1285496   0.686
+band2             2.76    4.36   13.6%    0.463      1.34      568889   0.832
+band3             4.36    8.11    9.8%    0.650      1.31      635126   1.169
+band4             8.11   10.76    5.7%    1.393      1.24      329415   2.508
+band5            10.76   11.66   17.1%    0.503      1.10      809769   0.905
+roof             11.66   12.19   99.5%    0.020      2.20     3029206   0.450
+
+periods_band = stock[2] (high_rack)
+periods_x_m  = [19.25, 24.0, 43.25]
+periods_y_m  = [5.0, 10.25, 15.25]
+nms_radius_m = 1.500
+k_suggested  = 10
+lidar_range_m = 70.0
+nn_spacing_m = 0.0562
+==============================================================================
+{"cmd": [".venv/bin/python", "tools/map_precompute.py", "--map", "map/prior_map.pcd", "--calib", "scenarios/dev/A/000000/calib.json", "--out", "map/prior_map.profile.json"], "returncode": 0, "wall_s": 10.1, "peak_rss_single_mb": 1188.8, "peak_rss_tree_mb": 1188.8, "peak_processes": 1, "samples": 20}

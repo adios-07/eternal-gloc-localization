@@ -1,0 +1,3 @@
+level,seed,method,score,sr_fine,n_fail,mean_e_t_mm,median_e_t_mm,mean_e_r_deg,rank_of_truth,truth_out_of_top5,crop_starved,scenarios_lost,fitted_x_bias,blend_recovered,sec_per_scene
+0,0,lam3,99.9465,1.0,0.0,1.379,1.215,0.00352,,,,,,,2.43
+0.30,0,lam3,99.9448,1.0,0,1.419,1.344,0.0037,,,,,,,1.9

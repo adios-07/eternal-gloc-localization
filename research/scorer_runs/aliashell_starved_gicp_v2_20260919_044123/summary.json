@@ -1,0 +1,54 @@
+{
+  "generated_at": "2026-09-19T04:41:23.372483",
+  "track": "A",
+  "overall": {
+    "n_scenarios": 100,
+    "n_missing": 0,
+    "mean_loss": 0.4209675816355631,
+    "score": 57.903241836443684,
+    "sr_fine": 0.48,
+    "sr_coarse": 0.48,
+    "oracle_sr_fine": 0.48,
+    "oracle_sr_coarse": 0.48
+  },
+  "random_baseline": {
+    "mean_loss": 0.9829830997986184,
+    "score": 1.701690020138158,
+    "trials": 200
+  },
+  "compute": {
+    "runtime_sec_total": 72.44128441810608,
+    "runtime_sec_per_scenario": 0.7244128441810608,
+    "peak_rss_mb": 1111.109375,
+    "method_name": "gloc_pipeline_gicp_v2",
+    "machine": {
+      "cpu": "x86_64",
+      "platform": "Linux-7.0.0-31-generic-x86_64-with-glibc2.39"
+    }
+  },
+  "margin_over_random": 56.201551816305525,
+  "per_tier": {},
+  "parameters": {
+    "s_fine_trans_m": 0.5,
+    "s_fine_rot_deg": 5.0,
+    "s_coarse_trans_m": 2.0,
+    "s_coarse_rot_deg": 10.0,
+    "loss_trans_weight": 0.7,
+    "loss_rot_weight": 0.3,
+    "loss_trans_cap_m": 2.0,
+    "loss_rot_cap_deg": 20.0,
+    "track_b_loss_weight": 0.75,
+    "track_b_budget_weight": 0.25,
+    "track_b_max_steps": 40,
+    "max_hypotheses": 3
+  },
+  "run": {
+    "submission": "out/alias_hell_runs/starved_gicp_v2/poses.csv",
+    "gt": "out/alias_hell/gt/A.txt",
+    "method": "gicp_v2",
+    "machine": {
+      "cpu": "x86_64",
+      "platform": "Linux-7.0.0-31-generic-x86_64-with-glibc2.39"
+    }
+  }
+}
