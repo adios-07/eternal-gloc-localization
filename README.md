@@ -64,6 +64,26 @@ The 3D-BBS comparison used its CPU implementation with 8 threads; its GPU implem
 - **212/225** successful localisations across 15 degraded-scan test sets, compared to 187 for the organisers' baseline.
 - Maintained similar performance on 100 additional synthetic poses.
 
+### Outside the warehouse: KITTI
+
+To check how well the approach transfers, we built the same kind of benchmark from
+[KITTI](https://www.cvlibs.net/datasets/kitti/) sequence 07, a public self-driving dataset. The map
+comes from the first 946 scans. The 28 test scans come from the end of the drive, where the car
+passes its starting point again. The final submission ran unchanged.
+
+| Metric | 3D-BBS | 3D-BBS + our refinement | Ours |
+|---|---:|---:|---:|
+| Correct area (within 2 m and 5°) | 24/28 | 24/28 | 4/28 |
+| Correct within 0.5 m and 5° | 1/28 | 14/28 | 4/28 |
+| Time per scan | ~71 s | ~73 s | **3.7 s** |
+
+Here our pipeline performs much worse. Its search relies heavily on overhead structure such as
+the warehouse ceiling, roof beams and lamps. A car-mounted LiDAR sees almost nothing above itself,
+so the bands it depends on are nearly empty, and the search is drawn towards the most densely
+mapped region. 3D-BBS compares full 3D structure and transfers much better. Our method is
+specialised for this warehouse setting, not a general street-scale localiser. Details are in
+[`research/results/kitti07/`](research/results/kitti07/).
+
 ---
 
 ## How it works

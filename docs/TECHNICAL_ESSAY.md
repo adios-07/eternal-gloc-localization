@@ -268,6 +268,28 @@ Caveats:
 
 Logs and submissions are in `research/results/bbs3d_comparison/`.
 
+**Out-of-domain check: KITTI sequence 07.** We built a benchmark in the same format from KITTI raw drive `2011_09_30_drive_0027`, using `research/tools/kitti_to_scenarios.py`:
+
+- **Map:** 946 scans placed at their ground-truth poses.
+- **Test scans:** 28 frames from the loop-closure revisit at the end of the drive. No frame within 100 of a query is in the map.
+
+We ran the frozen submission unchanged on it.
+
+| Method | Correct within 2 m and 5° (ground plane) | Correct within 0.5 m and 5° | Time per scan |
+| --- | --- | --- | --- |
+| Ours | 4/28 | 4/28 | 3.7 s |
+| 3D-BBS | 24/28 | 1/28 | 71 s |
+| 3D-BBS + our ICP | 24/28 | 14/28 | ~73 s |
+
+The failure is structural:
+
+- The search weights height bands meant for an indoor building, with the overhead bands trusted most.
+- The HDL-64E's +2° upper field of view leaves those bands nearly empty.
+- Un-normalised occupancy correlation then favours the most densely mapped region: all 24 misses land 183–200 m from the truth.
+- The output height comes from one global floor, which fails on a road that climbs about 3 m.
+
+Normalising the correlation by local map density, choosing bands by scan coverage instead of map height, and taking z from ICP are the obvious next steps. We did not tune them on this set. Details are in `research/results/kitti07/`.
+
 ## 12. What did not work
 
 | Idea | Result | Why |

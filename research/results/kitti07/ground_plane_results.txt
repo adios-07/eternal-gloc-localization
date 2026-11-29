@@ -1,0 +1,4 @@
+ours_gicp.txt                ground-plane: within 2 m/5deg 4/28, within 0.5 m/5deg 4/28, median xy err 194.54 m
+ours_p2plane.txt             ground-plane: within 2 m/5deg 4/28, within 0.5 m/5deg 4/28, median xy err 194.54 m
+bbs3d_raw.txt                ground-plane: within 2 m/5deg 24/28, within 0.5 m/5deg 1/28, median xy err 0.79 m
+bbs3d_plus_our_icp.txt       ground-plane: within 2 m/5deg 24/28, within 0.5 m/5deg 14/28, median xy err 0.38 m
